@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob's Old Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141210;
+    --panel:#1d1a16;
+    --panel-edge:#2a251e;
+    --cream:#ece3d1;
+    --cream-dim:#b8ac96;
+    --amber:#e8a23d;
+    --red:#d3503f;
+    --teal:#4fb0aa;
+    --stripe: repeating-linear-gradient(
+      100deg,
+      #e8a23d 0 3%,
+      #d3503f 3% 6%,
+      #b34aa8 6% 9%,
+      #4fb0aa 9% 12%,
+      #e8d63d 12% 15%
+    );
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    z-index:999;
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:5.5rem 1.5rem 3.5rem;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:6px solid var(--panel-edge);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:10px;
+    background:var(--stripe);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; bottom:0; left:0; right:0; height:10px;
+    background:var(--stripe);
+  }
+  .label-eyebrow{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    color:var(--cream-dim);
+    border:1px solid var(--panel-edge);
+    padding:0.35rem 0.9rem;
+    border-radius:2px;
+    margin-bottom:1.6rem;
+    text-transform:uppercase;
+  }
+  .label-eyebrow .dot{
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--red);
+    margin-right:0.5em;
+    animation:blink 1.6s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0.15;} }
+
+  h1.title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(3.2rem, 11vw, 7.5rem);
+    line-height:0.92;
+    letter-spacing:0.01em;
+    margin:0;
+    color:var(--cream);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+  }
+  h1.title span{
+    display:block;
+    background:var(--stripe);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:saturate(0.9);
+  }
+  .hero-sub{
+    max-width:520px;
+    margin:1.6rem auto 0;
+    color:var(--cream-dim);
+    font-size:1.02rem;
+    line-height:1.6;
+  }
+  .counter-row{
+    display:flex;
+    justify-content:center;
+    gap:1.1rem;
+    flex-wrap:wrap;
+    margin-top:2.4rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .counter{
+    background:var(--panel);
+    border:1px solid var(--panel-edge);
+    border-radius:3px;
+    padding:0.6rem 1.1rem;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--cream-dim);
+  }
+  .counter b{
+    color:var(--amber);
+    font-size:1.05rem;
+    display:block;
+    font-weight:700;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .section{
+    max-width:1180px;
+    margin:0 auto;
+    padding:3.6rem 1.5rem;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:0.9rem;
+    margin-bottom:2rem;
+    border-bottom:1px solid var(--panel-edge);
+    padding-bottom:0.9rem;
+  }
+  .section-head h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:2.1rem;
+    letter-spacing:0.02em;
+    margin:0;
+    color:var(--cream);
+  }
+  .section-head .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--amber);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:1.3rem;
+  }
+  .tape{
+    background:var(--panel);
+    border:1px solid var(--panel-edge);
+    border-radius:6px;
+    overflow:hidden;
+    position:relative;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .tape:hover{
+    transform:translateY(-3px);
+    border-color:var(--amber);
+  }
+  .thumb-wrap{
+    position:relative;
+    aspect-ratio:16/9;
+    background:#000;
+    cursor:pointer;
+    overflow:hidden;
+  }
+  .thumb-wrap img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.85) contrast(1.05);
+    transition:filter .2s ease, transform .3s ease;
+  }
+  .thumb-wrap:hover img{
+    filter:saturate(1) contrast(1.1);
+    transform:scale(1.03);
+  }
+  .thumb-wrap::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .play-btn{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:52px; height:52px;
+    border-radius:50%;
+    background:rgba(20,18,16,0.72);
+    border:1.5px solid var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    z-index:2;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .thumb-wrap:hover .play-btn{
+    background:var(--amber);
+    transform:translate(-50%,-50%) scale(1.08);
+  }
+  .play-btn svg{ width:18px; height:18px; fill:var(--amber); transition:fill .18s ease; }
+  .thumb-wrap:hover .play-btn svg{ fill:#141210; }
+
+  .tape-counter{
+    position:absolute; bottom:8px; right:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--amber);
+    background:rgba(0,0,0,0.55);
+    padding:0.15rem 0.45rem;
+    border-radius:2px;
+    z-index:2;
+    letter-spacing:0.04em;
+  }
+  .tape-body{
+    padding:0.85rem 0.95rem 1rem;
+  }
+  .tape-body .tape-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--cream-dim);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  iframe.player{
+    width:100%; height:100%;
+    border:0; display:block;
+  }
+
+  /* ---------- CLIPS ---------- */
+  .clip-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:1.1rem;
+  }
+  .clip-card{
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+    background:var(--panel);
+    border:1px solid var(--panel-edge);
+    border-radius:6px;
+    padding:0.9rem 1.1rem;
+    text-decoration:none;
+    color:var(--cream);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .clip-card:hover{ border-color:var(--red); transform:translateY(-2px); }
+  .clip-icon{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:rgba(211,80,63,0.15);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .clip-icon svg{ width:14px; height:14px; fill:var(--red); }
+  .clip-title{ font-size:0.95rem; font-weight:600; line-height:1.35; }
+  .clip-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--cream-dim);
+    margin-top:0.2rem;
+    letter-spacing:0.05em;
+  }
+
+  footer{
+    text-align:center;
+    padding:2.8rem 1.5rem 3.5rem;
+    color:var(--cream-dim);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    border-top:1px solid var(--panel-edge);
+  }
+  footer .stripe-mini{
+    width:64px; height:5px;
+    margin:0 auto 1rem;
+    background:var(--stripe);
+    border-radius:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="label-eyebrow"><span class="dot"></span>archive status &mdash; unindexed since forever</span>
+  <h1 class="title">BOB'S<span>OLD MEDIA</span></h1>
+  <p class="hero-sub">A shoebox of clips nobody organized. Full uploads, stray shorts, and the two moments that got clipped out because they were too good to lose. Press play on anything.</p>
+  <div class="counter-row">
+    <div class="counter"><b id="count-videos">28</b>FULL VIDEOS</div>
+    <div class="counter"><b id="count-clips">2</b>BONUS CLIPS</div>
+    <div class="counter"><b>SP</b>PLAY SPEED</div>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="section-head">
+    <h2>The Tapes</h2>
+    <span class="tag">Click to play</span>
+  </div>
+  <div class="grid" id="video-grid"></div>
+</section>
+
+<section class="section" id="clips">
+  <div class="section-head">
+    <h2>Bonus Clips</h2>
+    <span class="tag">Highlight reel</span>
+  </div>
+  <div class="clip-list" id="clip-list"></div>
+</section>
+
+<footer>
+  <div class="stripe-mini"></div>
+  BOB'S OLD MEDIA &mdash; a home archive, rebuilt from an old Google Site
+</footer>
+
+<script>
+  const videoIds = [
+    "o5nclDZNdD0","ZD_bVqlUTp0","1Ew3-8lnCMg","ITZ8cHePoCY","UPIX93gFqug",
+    "UUNsW7QNFAk","piSysVmnBJw","wX_pZMtbVqI","KqZULVF3y80","EZ32PBvUsNs",
+    "vvrcE9suGfk","7iJP2JhmpYE","96V-2R-m5Sg","hBZcE3J4rM8","FPwvZw7VxF4",
+    "raW6k0ll7Sw","MtJtZFPTA3Q","E_CK34_qXTo","2rnY3KfZmzw","LUSGmcKofG0",
+    "9o_rFjM6mXw","RCgBfcG9D7Q","klg_L2mU7rg","I1WDHHWolV0","jSqZ05GbeoU",
+    "nlXPfVBCTkI","v8Uib_xKZdw","Tx83ZGg5hKI"
+  ];
+
+  const clips = [
+    {
+      title: "Bob's brother \u2014 touched in the head",
+      url: "https://youtube.com/clip/UgkxTuy-DMMIpWRwZIFnNwKW6MFwApnSnEe1?si=buoSL65QbcLqpkn5"
+    },
+    {
+      title: "Alex gets nailed by afro",
+      url: "https://www.youtube.com/clip/UgkxYLg1IhsNRYunffYWVjwGU7O0eeo8wyix"
+    }
+  ];
+
+  const grid = document.getElementById('video-grid');
+
+  function pad(n){ return n.toString().padStart(2,'0'); }
+
+  videoIds.forEach((id, i) => {
+    const tape = document.createElement('div');
+    tape.className = 'tape';
+
+    const thumbWrap = document.createElement('div');
+    thumbWrap.className = 'thumb-wrap';
+    thumbWrap.innerHTML = `
+      <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Tape ${pad(i+1)} thumbnail" loading="lazy">
+      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="tape-counter">TAPE ${pad(i+1)}</div>
+    `;
+    thumbWrap.addEventListener('click', function openTape(){
+      window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener,noreferrer');
+    });
+
+    const body = document.createElement('div');
+    body.className = 'tape-body';
+    body.innerHTML = `<div class="tape-label">CH ${pad(i+1)} &middot; OPENS ON YOUTUBE</div>`;
+
+    tape.appendChild(thumbWrap);
+    tape.appendChild(body);
+    grid.appendChild(tape);
+  });
+
+  const clipList = document.getElementById('clip-list');
+  clips.forEach((c, i) => {
+    const a = document.createElement('a');
+    a.className = 'clip-card';
+    a.href = c.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `
+      <div class="clip-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div>
+        <div class="clip-title">${c.title}</div>
+        <div class="clip-sub">CLIP ${pad(i+1)} &middot; OPENS ON YOUTUBE</div>
+      </div>
+    `;
+    clipList.appendChild(a);
+  });
+
+  document.getElementById('count-videos').textContent = videoIds.length;
+  document.getElementById('count-clips').textContent = clips.length;
+</script>
+
+</body>
+</html>
